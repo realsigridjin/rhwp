@@ -1232,7 +1232,7 @@ where
             // the current text. Omit the cache and let the consumer recompute it.
             &source_line_segs[..0]
         } else if line_seg_axis_end > 0 {
-            line_segs_within_text_axis(source_line_segs, line_seg_axis_end)
+            source_line_segs
         } else {
             source_line_segs
         };
