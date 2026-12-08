@@ -23,6 +23,7 @@ jobs:
             !/packaging
             !/fuzz
           sparse-checkout-cone-mode: false
+      - uses: taiki-e/install-action@nextest
       - name: probe test
         shell: bash
         run: |
