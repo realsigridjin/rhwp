@@ -8,21 +8,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /*
-            !/samples
-            !/saved
-            !/data
-            !/ttfs
-            !/pdf
-            !/mydocs
-            !/gym
-            !/rhwp-*
-            !/apps
-            !/packaging
-            !/fuzz
-          sparse-checkout-cone-mode: false
       - uses: taiki-e/install-action@nextest
       - name: probe test
         shell: bash
