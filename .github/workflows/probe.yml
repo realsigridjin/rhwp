@@ -24,6 +24,8 @@ jobs:
             !/fuzz
           sparse-checkout-cone-mode: false
       - name: probe test
+        shell: bash
         run: |
-          cp tests/cases/hwpx_external_edit_stale_lineseg.rs tests/probe_stale_lineseg.rs
-          cargo test --locked --test probe_stale_lineseg -- --nocapture 2>&1 | tail -80
+          set -o pipefail
+          node scripts/rust-test-suite-manifest.mjs --prepare
+          node scripts/run-rust-test.mjs hwpx_external_edit_stale_lineseg -- --cargo-profile release-test --target-dir target/pr-review 2>&1 | tee /tmp/probe.out
